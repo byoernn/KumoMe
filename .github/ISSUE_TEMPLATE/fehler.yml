@@ -1,0 +1,33 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie erwartet
+labels: [fehler]
+body:
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du gemacht, was hast du erwartet, was kam stattdessen?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: KumoMe-Version
+      description: steht unten unter „Mehr“
+      placeholder: z. B. 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: geraet
+    attributes:
+      label: Gerät
+      options: [Android-Handy, Android-Tablet, Fire TV Stick, Fire TV Cube, Anderer Android-TV]
+    validations:
+      required: true
+  - type: textarea
+    id: diag
+    attributes:
+      label: Diagnose (optional)
+      description: >
+        ZIP aus „Mehr → Diagnose senden“ (liegt im Download-Ordner) hier hineinziehen.
+        Achtung: enthält deinen Proxer-Benutzernamen und deine Lesezeichen.
