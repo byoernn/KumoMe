@@ -48,6 +48,12 @@ jobs:
             echo "Stabile Version $v wird veröffentlicht"
           fi
 
+      - name: Kein Schlüssel im Repo
+        working-directory: .
+        run: |
+          found=$(git ls-files '*.jks' '*.keystore' '*.p12' '**/keystore.properties')
+          if [ -n "$found" ]; then echo "::error::Schlüsseldateien gehören nicht ins Repo: $found"; exit 1; fi
+
       - name: Signaturschlüssel bereitstellen
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
@@ -55,8 +61,6 @@ jobs:
           if [ -n "$KS_B64" ]; then
             echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "PF_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-          elif [ -f signing/release.jks ]; then
-            echo "Kein Secret gesetzt – verwende Schlüssel aus android/signing/"
           else
             # Ohne festen Schlüssel ließen sich Updates nicht über die installierte App installieren
             echo "::error::Secret ANDROID_KEYSTORE_B64 fehlt"; exit 1

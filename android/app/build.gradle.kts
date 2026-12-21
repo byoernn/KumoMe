@@ -1,18 +1,12 @@
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
-// Signaturschlüssel: per Umgebungsvariable (CI-Secret, siehe README) – optional lokal aus android/signing/ (nicht im Repo)
-val repoKs = rootProject.file("signing/release.jks")
-val repoKsProps = Properties().apply {
-    val f = rootProject.file("signing/keystore.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
-}
-val ksFile = System.getenv("PF_KEYSTORE")?.let { file(it) } ?: repoKs.takeIf { it.exists() }
-val ksPassword = System.getenv("PF_KEYSTORE_PASSWORD")?.takeIf { it.isNotEmpty() } ?: repoKsProps.getProperty("storePassword")
+// Signaturschlüssel nur per Umgebungsvariable (in GitHub Actions aus den Secrets, siehe README) – nie aus dem Repo.
+// Ohne PF_KEYSTORE wird mit dem Debug-Schlüssel gebaut (nur zum lokalen Testen).
+val ksFile = System.getenv("PF_KEYSTORE")?.takeIf { it.isNotEmpty() }?.let { file(it) }
+val ksPassword = System.getenv("PF_KEYSTORE_PASSWORD")
 
 android {
     namespace = "de.kumome.app"
@@ -36,7 +30,7 @@ android {
             create("release") {
                 storeFile = ksFile
                 storePassword = ksPassword
-                keyAlias = System.getenv("PF_KEY_ALIAS") ?: repoKsProps.getProperty("keyAlias", "kumome")
+                keyAlias = System.getenv("PF_KEY_ALIAS") ?: "kumome"
                 keyPassword = ksPassword
             }
         }
