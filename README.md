@@ -102,7 +102,8 @@ Bitte ein [Issue](../../issues/new/choose) anlegen. Hilfreich ist die Diagnose-Z
 
 - `android/` – die App (Kotlin + HTML/JS-Oberfläche in `android/app/src/main/assets/`)
 - `android/version.txt` – Versionsnummer der nächsten Version
-- Release erstellen: `CHANGELOG.md` ergänzen, dann Tag `v1.2.3` pushen – GitHub Actions baut, signiert und veröffentlicht die APK.
+- Release erstellen: `CHANGELOG.md` um einen Abschnitt `## 1.2.3` ergänzen und `android/version.txt` auf `1.2.3` setzen, dann auf `main` pushen –
+  GitHub Actions baut, signiert und veröffentlicht die APK als Release `v1.2.3`. (Ein auf github.com veröffentlichter Release mit Tag `v1.2.3` geht auch.)
   Der Signaturschlüssel liegt als Secret (`ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`) im Repo.
 
 ## Lizenz

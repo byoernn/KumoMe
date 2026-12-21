@@ -32,11 +32,20 @@ jobs:
           cache: gradle
 
       - name: Version bestimmen
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
             v="${GITHUB_REF_NAME#v}"
-            echo "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "Tag muss die Form v1.2.3 haben"; exit 1; }
+          else
+            # Push auf main: gibt es zur Version in version.txt noch keinen Release, wird sie jetzt veröffentlicht
+            v="$(tr -d ' \n' < version.txt)"
+            if gh release view "v$v" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then v=""; fi
+          fi
+          if [ -n "$v" ]; then
+            echo "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "Version muss die Form 1.2.3 haben"; exit 1; }
             echo "RELEASE_VERSION=$v" >> "$GITHUB_ENV"
+            echo "Stabile Version $v wird veröffentlicht"
           fi
 
       - name: Signaturschlüssel bereitstellen
@@ -66,8 +75,8 @@ jobs:
           name: KumoMe-apk
           path: KumoMe.apk
 
-      - name: Stabile Version veröffentlichen (Tag v1.2.3)
-        if: github.ref_type == 'tag'
+      - name: Stabile Version veröffentlichen
+        if: env.RELEASE_VERSION != ''
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,11 +91,11 @@ jobs:
             gh release upload "v$v" "KumoMe-$v.apk" --clobber
             gh release edit "v$v" --title "KumoMe $v" --notes-file notes.md --draft=false --latest
           else
-            gh release create "v$v" "KumoMe-$v.apk" --title "KumoMe $v" --notes-file notes.md --latest
+            gh release create "v$v" "KumoMe-$v.apk" --target "$GITHUB_SHA" --title "KumoMe $v" --notes-file notes.md --latest
           fi
 
       - name: Entwicklungsversion aktualisieren (Vorabversion „latest“)
-        if: github.ref_type != 'tag'
+        if: env.RELEASE_VERSION == ''
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
