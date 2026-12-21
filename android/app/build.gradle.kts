@@ -28,7 +28,7 @@ android {
         // fortlaufend über alle Repos/Builds hinweg (Minuten seit 1970) – Updates werden nie als „älter“ abgelehnt
         versionCode = (System.currentTimeMillis() / 60_000).toInt()
         versionName = System.getenv("RELEASE_VERSION")?.takeIf { it.isNotEmpty() } ?: "$base-build.$run"
-        buildConfigField("String", "REPO", "\"" + (System.getenv("GITHUB_REPOSITORY") ?: "byoernn/KumoMe") + "\"")
+        buildConfigField("String", "REPO", "\"" + (System.getenv("UPDATE_REPO") ?: "byoernn/KumoMe") + "\"")
     }
 
     signingConfigs {
