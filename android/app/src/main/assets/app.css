@@ -294,3 +294,6 @@ html[data-theme=proxer].banner body::before { content:''; position:fixed; inset:
 .upd { display:flex; align-items:center; gap:12px; justify-content:space-between; margin:10px var(--pad) 0; padding:10px 14px; border-radius:12px;
   background:var(--accent-soft); border:1px solid var(--accent); }
 .upd .btn { flex:none; }
+.upd { flex-wrap:wrap; }
+.updi { flex-basis:100%; font-size:.875rem; color:var(--muted); line-height:1.5; }
+.updi code { color:var(--fg); background:var(--bg3); padding:1px 5px; border-radius:5px; } .updi .url { display:inline-block; word-break:break-all; margin-top:4px; }

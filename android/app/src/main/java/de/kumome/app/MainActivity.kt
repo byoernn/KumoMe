@@ -423,9 +423,13 @@ class MainActivity : AppCompatActivity() {
                 runOnUiThread { if (onApp) web.evaluateJavascript("window.pfOnUpdate && pfOnUpdate($js)", null) }
             }
         }
-        @JavascriptInterface fun installUpdate(url: String) {
-            if (!onApp || !url.startsWith("https://github.com/${BuildConfig.REPO}/releases/download/")) return
-            Updater.install(this@MainActivity, url) { p -> if (onApp) web.evaluateJavascript("window.pfUpdateProgress && pfUpdateProgress($p)", null) }
+        /** APK im Browser herunterladen (Android installiert sie danach). false = kein Browser, z. B. Fire TV. */
+        @JavascriptInterface fun installUpdate(url: String): Boolean {
+            if (!onApp || !url.startsWith("https://github.com/${BuildConfig.REPO}/releases/download/")) return false
+            if (isTv) return false
+            return runCatching {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
+            }.getOrDefault(false)
         }
         @JavascriptInterface fun lastProxerUrl(): String = DiagLog.lastProxerUrl
         @JavascriptInterface fun testBrowser(mobile: Boolean) {

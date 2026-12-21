@@ -58,14 +58,17 @@ Die App gibt es nur hier auf GitHub – nicht im Play Store oder Amazon Appstore
 
 **Automatische Updates mit [Obtainium](https://github.com/ImranR98/Obtainium):** In Obtainium „App hinzufügen“ und die Adresse
 dieses Repos eintragen – Obtainium installiert neue Versionen direkt von den GitHub Releases.
-Alternativ meldet sich KumoMe selbst, sobald eine neue Version da ist.
+Alternativ meldet sich KumoMe selbst, sobald eine neue Version da ist („Herunterladen“ lädt sie im Browser).
+
+**Google Play Protect** prüft die App beim Installieren, weil sie nicht aus dem Play Store kommt – das ist normal.
 
 ### Fire TV
 1. *Einstellungen → Mein Fire TV → Entwickleroptionen* öffnen (falls nicht sichtbar: unter *Info* 7× auf den Gerätenamen klicken).
 2. Die App **Downloader** (kostenlos im Amazon Appstore) installieren und unter *Apps unbekannter Herkunft* erlauben.
 3. In Downloader die Adresse der APK aus dem neuesten Release eingeben und installieren.
    Alternativ: `adb install KumoMe-x.y.z.apk` oder vom Handy mit „Send Files to TV“.
-4. Updates installiert KumoMe danach selbst („Installieren“-Hinweis auf der Startseite).
+4. Updates: KumoMe zeigt auf der Startseite an, wenn eine neue Version da ist, samt Adresse für adb bzw. Downloader.
+   Mit `adb install -r KumoMe-x.y.z.apk` bleiben Anmeldung und Verlauf erhalten.
 
 ### Anmelden
 App öffnen → **Mit Proxer anmelden** → mit deinem Proxer-Konto einloggen. Die Anmeldung läuft direkt auf proxer.me.

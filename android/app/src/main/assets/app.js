@@ -26,18 +26,22 @@
   var upd = json(localStorage.getItem('pf-upd'), null);
   function updBar() {
     if (!upd || !upd.newer) return '';
-    return '<div class="upd" id="upd"><span>⬆ <b>KumoMe ' + esc(upd.version) + '</b> ist da.</span><button class="btn small" id="updb">Installieren</button></div>';
+    return '<div class="upd" id="upd"><span>⬆ <b>KumoMe ' + esc(upd.version) + '</b> ist da.</span><button class="btn small" id="updb">' + (isTv ? 'So installieren' : 'Herunterladen') + '</button>' +
+      '<div class="updi" id="updi" hidden></div></div>';
   }
   function wireUpd() {
     var b = document.getElementById('updb'); if (!b) return;
-    b.onclick = function () { b.disabled = true; b.textContent = 'Lädt … 0 %'; PF.installUpdate(upd.apk); };
+    b.onclick = function () {
+      var info = document.getElementById('updi');
+      if (PF.installUpdate(upd.apk)) {
+        info.textContent = 'Der Download läuft im Browser. Danach die Datei „' + upd.apk.split('/').pop() + '“ öffnen und installieren – Anmeldung und Verlauf bleiben erhalten.';
+      } else {
+        // Fire TV (kein Browser): per adb vom Handy/PC oder mit der App „Downloader“
+        info.innerHTML = 'Auf dem Fernseher die neue Version per <b>adb</b> installieren (<code>adb install -r KumoMe-' + esc(upd.version) + '.apk</code>) oder in der App <b>Downloader</b> diese Adresse eingeben:<br><code class="url">' + esc(upd.apk) + '</code>';
+      }
+      info.hidden = false;
+    };
   }
-  window.pfUpdateProgress = function (p) {
-    var b = document.getElementById('updb'); if (!b) return;
-    if (p < 0) { b.disabled = false; b.textContent = 'Fehler – erneut versuchen'; return; }
-    b.textContent = p >= 100 ? 'Installer geöffnet' : 'Lädt … ' + p + ' %';
-    if (p >= 100) setTimeout(function () { b.disabled = false; b.textContent = 'Installieren'; }, 4000);
-  };
   window.pfOnUpdate = function (r) {
     var manual = updManual; updManual = false;
     upd = r; try { localStorage.setItem('pf-upd', JSON.stringify(r)); localStorage.setItem('pf-upd-at', String(Date.now())); } catch (e) {}

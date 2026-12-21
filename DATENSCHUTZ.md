@@ -8,7 +8,7 @@ keine Analyse- oder Tracking-Dienste**.
 | Ziel | Wofür | Was wird übertragen |
 |---|---|---|
 | **proxer.me** (inkl. Unterseiten und eingebundener Stream-/Bild-Server von Proxer) | Inhalte anzeigen, anmelden, Lesezeichen setzen, Videos abspielen | Wie beim Besuch der Webseite im Browser: deine Proxer-Cookies (Anmeldung), IP-Adresse, Browserkennung |
-| **api.github.com / github.com** | Einmal am Tag nach einer neuen Version suchen, Update herunterladen | IP-Adresse und die Kennung „KumoMe-App“ – keine Benutzerdaten |
+| **api.github.com / github.com** | Einmal am Tag nach einer neuen Version suchen | IP-Adresse und die Kennung „KumoMe-App“ – keine Benutzerdaten (der Download selbst läuft über deinen Browser) |
 | Externe Hoster (nur wenn du eine Folge ohne Proxer-Stream öffnest) | Abspielen auf der Proxer-Seite bzw. beim Hoster | wie im Browser |
 
 Für die Verarbeitung durch Proxer gelten die Datenschutzerklärung und Nutzungsbedingungen von proxer.me.
@@ -31,4 +31,4 @@ und deine Lesezeichen.
 ## Berechtigungen
 
 - **Internet** – für proxer.me und die Update-Prüfung.
-- **Apps installieren** (`REQUEST_INSTALL_PACKAGES`) – nur um nach „Installieren“ den Android-Installer mit dem heruntergeladenen Update zu öffnen.
+Sonst keine – insbesondere kann KumoMe **keine Apps installieren**; Updates lädst du selbst herunter (Browser, adb oder Obtainium).

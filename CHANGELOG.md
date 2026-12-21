@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.0.1
+
+- Keine Berechtigung „Apps installieren“ mehr: Google Play Protect hat die App deswegen als schädlich blockiert.
+  Updates meldet KumoMe weiterhin selbst; „Herunterladen“ lädt die neue Version im Browser, auf dem Fire TV zeigt die App
+  die Adresse für adb bzw. die App „Downloader“. Mit Obtainium geht es weiterhin automatisch.
+
 ## 1.0.0
 
 Erste öffentliche Version.
