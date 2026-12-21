@@ -5,7 +5,13 @@ on:
     branches: [main]
     paths: ["android/**", ".github/workflows/android.yml"]
     tags: ["v*"]
+  release:
+    types: [published]   # Release auf github.com veröffentlicht (legt den Tag mit an)
   workflow_dispatch:
+
+# Tag-Push und Release-Veröffentlichung für dieselbe Version nacheinander statt gleichzeitig
+concurrency:
+  group: build-${{ github.ref }}
 
 permissions:
   contents: write
