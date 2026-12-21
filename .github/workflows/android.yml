@@ -71,7 +71,13 @@ jobs:
           # Änderungen dieser Version aus CHANGELOG.md (Abschnitt „## 1.2.3“)
           awk -v v="$v" '$0 ~ "^## "v"( |$)" {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md
           [ -s notes.md ] || echo "KumoMe $v" > notes.md
-          gh release create "v$v" "KumoMe-$v.apk" --title "KumoMe $v" --notes-file notes.md --latest
+          if gh release view "v$v" >/dev/null 2>&1; then
+            # Release wurde schon (z. B. auf github.com) angelegt → APK und Notizen ergänzen
+            gh release upload "v$v" "KumoMe-$v.apk" --clobber
+            gh release edit "v$v" --title "KumoMe $v" --notes-file notes.md --draft=false --latest
+          else
+            gh release create "v$v" "KumoMe-$v.apk" --title "KumoMe $v" --notes-file notes.md --latest
+          fi
 
       - name: Entwicklungsversion aktualisieren (Vorabversion „latest“)
         if: github.ref_type != 'tag'
